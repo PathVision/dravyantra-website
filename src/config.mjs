@@ -2,11 +2,11 @@ export const config = {
   name: "DravYantra",
   tagline: "Intelligence for Every Kilometre.",
   email: "office@pathvision.in",
-  locationUrl: "https://share.google/ByIt5V5snKOgAk1U7",
-  phone: "",
+  locationUrl: "https://maps.app.goo.gl/NkeiZikaTR2caTabA",
+  phone: "+91 6305899404",
   linkedin: "",
   github: "",
-  websiteUrl: "",
+  websiteUrl: "https://dravyantra.pathvision.in/",
   // Add the HTTPS form endpoint supplied by your form provider before launch.
   formEndpoint: "",
 };
