@@ -1,0 +1,16 @@
+import { mkdir, cp, writeFile, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { pages } from './pages.mjs';
+import { layout } from './components.mjs';
+import { config } from './config.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const out=root+'dist/';
+await rm(out,{recursive:true,force:true});
+await mkdir(out,{recursive:true});
+await cp(root+'public/',out,{recursive:true});
+for(const p of pages) await writeFile(out+p.file,layout(p,p.content));
+await writeFile(out+'.nojekyll','');
+await writeFile(out+'robots.txt','User-agent: *\nAllow: /\n'+(config.websiteUrl?'Sitemap: '+new URL('sitemap.xml',config.websiteUrl.replace(/\/?$/,'/')).href+'\n':''));
+if(config.websiteUrl) await writeFile(out+'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(p=>'<url><loc>'+new URL(p.file,config.websiteUrl.replace(/\/?$/,'/')).href.replace(/&/g,'&amp;')+'</loc></url>').join('')+'</urlset>');
+await writeFile(out+'404.html',layout({file:'404.html',title:'Page not found',description:'The page could not be found.'},'<section class="section wrap"><h1>Page not found.</h1><p>Return to the DravYantra website.</p><a class="button" href="index.html">Go home</a></section>'));
+console.log('Built six pages and a 404 page in dist/.');
