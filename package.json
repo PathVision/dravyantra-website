@@ -1,0 +1,14 @@
+{
+  "name": "dravyantra-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node src/build.mjs && node src/serve.mjs",
+    "test": "node src/test.mjs && node src/interaction-test.mjs"
+  }
+}
